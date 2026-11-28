@@ -1,6 +1,8 @@
 (function () {
   if (typeof window.supabase === "undefined") {
-    document.body.innerHTML = "<p style='padding:40px;color:#fff;font-family:sans-serif;'>Bağlantı kurulamadı, sayfayı yenile.</p>";
+    document.body.innerHTML = '<div class="admin-wrap"><div class="admin-panel"><h1>Bağlantı kurulamadı</h1><p class="falci-loading">Supabase kütüphanesi yüklenemedi.</p><button class="btn btn-primary" type="button" id="adminReloadBtn">Sayfayı yenile</button></div></div>';
+    const reloadBtn = document.getElementById("adminReloadBtn");
+    if (reloadBtn) reloadBtn.addEventListener("click", () => location.reload());
     return;
   }
   const sb = window.supabase.createClient(FALAPP_SUPABASE_URL, FALAPP_SUPABASE_ANON_KEY);

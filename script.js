@@ -490,6 +490,23 @@ function falappSupabase() {
   }
 })();
 
+// ===== Hata durumunda "yeniden dene" düğmeli mesaj: Supabase CDN ya da
+// sorgu geçici olarak başarısız olduğunda kullanıcıyı sayfayı elle
+// yenilemeye zorlamak yerine, tek tıkla tekrar denemesini sağlar (Kas 2026). =====
+function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
+  container.innerHTML = "";
+  const p = document.createElement("p");
+  p.className = "falci-loading";
+  p.textContent = metin + " ";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn-link";
+  btn.textContent = dugmeMetin;
+  btn.addEventListener("click", dugmeIslevi);
+  p.appendChild(btn);
+  container.appendChild(p);
+}
+
 // ===== Falcılar listesi (Supabase'ten) =====
 (function () {
   const falciList = document.getElementById("falciList");
@@ -498,7 +515,7 @@ function falappSupabase() {
   if (!falciList) return;
   if (!sb) {
     falciList.setAttribute("aria-busy", "false");
-    falciList.innerHTML = '<p class="falci-loading">Şu an falcı listesi yüklenemedi, sayfayı yenileyip tekrar dene.</p>';
+    hataMesajiCiz(falciList, "Şu an falcı listesi yüklenemedi.", "Sayfayı yenile", () => location.reload());
     if (falciFilter) { falciFilter.hidden = true; falciFilter.innerHTML = ""; }
     return;
   }
@@ -619,7 +636,11 @@ function falappSupabase() {
     const { data, error } = await sb.from("falcilar").select("*").eq("aktif", true).order("sira", { ascending: true });
     if (error || !data || data.length === 0) {
       falciList.setAttribute("aria-busy", "false");
-      falciList.innerHTML = '<p class="falci-loading">Şu an falcı listesi yüklenemedi, birazdan tekrar dene.</p>';
+      hataMesajiCiz(falciList, "Şu an falcı listesi yüklenemedi.", "Tekrar dene", () => {
+        falciList.setAttribute("aria-busy", "true");
+        falciList.innerHTML = '<p class="falci-loading">Yükleniyor...</p>';
+        falciListesiniYukle();
+      });
       if (falciFilter) { falciFilter.hidden = true; falciFilter.innerHTML = ""; }
       return;
     }
@@ -685,7 +706,7 @@ function falappSupabase() {
 
   if (!sb) {
     reviewList.setAttribute("aria-busy", "false");
-    reviewList.innerHTML = '<p class="falci-loading">Yorumlar şu an yüklenemedi, sayfayı yenileyip tekrar dene.</p>';
+    hataMesajiCiz(reviewList, "Yorumlar şu an yüklenemedi.", "Sayfayı yenile", () => location.reload());
     if (reviewWriteBox) reviewWriteBox.hidden = true;
     return;
   }
@@ -814,7 +835,11 @@ function falappSupabase() {
       .limit(30);
     reviewList.setAttribute("aria-busy", "false");
     if (error) {
-      reviewList.innerHTML = '<p class="falci-loading">Yorumlar yüklenemedi, birazdan tekrar dene.</p>';
+      hataMesajiCiz(reviewList, "Yorumlar yüklenemedi.", "Tekrar dene", () => {
+        reviewList.setAttribute("aria-busy", "true");
+        reviewList.innerHTML = '<p class="falci-loading">Yükleniyor...</p>';
+        yorumlariYukle();
+      });
       return;
     }
     if (!data || data.length === 0) {

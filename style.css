@@ -894,6 +894,12 @@ section h2 {
 }
 
 .falci-loading { color: var(--text-muted); font-size: 15px; }
+.falci-loading .btn-link { font-size: inherit; }
+
+/* ===== Admin: Supabase kütüphanesi hiç yüklenemediğinde gösterilen
+   hata paneli, marka diliyle tutarlı olsun diye düz metin yerine
+   admin-panel bileşenini kullanır (Kas 2026). ===== */
+.admin-panel #adminReloadBtn { margin-top: 6px; }
 
 /* ===== İskelet (skeleton) yükleme durumu ===== */
 .sr-only {
