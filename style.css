@@ -1159,6 +1159,9 @@ section h2 {
   margin: 22px 0 22px;
 }
 .falci-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 8px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1169,6 +1172,31 @@ section h2 {
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* ===== Uzmanlık ikonu: falcı filtresinde ve falcı kartındaki uzmanlık
+   satırında, "Nasıl çalışır" bölümündeki how-icon çizgi diliyle aynı
+   ikon dilini paylaşır (Kas 2026). ===== */
+.uzmanlik-ikon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--brass-soft);
+  opacity: 0.85;
+}
+.uzmanlik-ikon-yildiz {
+  width: auto;
+  height: auto;
+  font-size: 12px;
+  line-height: 1;
+}
+.falci-uzmanlik-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .falci-filter-btn:hover { border-color: var(--brass); color: var(--text); transform: translateY(-1px); }
 .falci-filter-btn.active {

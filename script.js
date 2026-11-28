@@ -545,7 +545,7 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
       <div class="avatar" style="--hue:${f.avatar_hue || 0}">${f.avatar_kisaltma || "?"}</div>
       <div class="falci-info">
         <strong></strong>
-        <span></span>
+        <span class="falci-uzmanlik-line"></span>
         <span class="falci-verified">✓ Kimlik onaylı</span>
         ${topRozetHtml}
       </div>
@@ -554,7 +554,9 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
       <a class="btn btn-ghost" href="${f.iletisim_link || '#'}" target="_blank" rel="noopener"></a>
     `;
     row.querySelector(".falci-info strong").textContent = f.ad || "";
-    row.querySelector(".falci-info span").textContent = (f.uzmanlik || "") + " · " + (f.deneyim_yili || 0) + " yıl deneyim";
+    const uzmanlikSatiri = row.querySelector(".falci-uzmanlik-line");
+    uzmanlikSatiri.innerHTML = uzmanlikIkonu(f.uzmanlik) + '<span class="falci-uzmanlik-text"></span>';
+    uzmanlikSatiri.querySelector(".falci-uzmanlik-text").textContent = (f.uzmanlik || "") + " · " + (f.deneyim_yili || 0) + " yıl deneyim";
     row.querySelector(".btn-ghost").textContent = f.buton_metni || "Yaz";
     return row;
   }
@@ -589,6 +591,26 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
     falcilar.forEach((f) => falciList.appendChild(falciSatiriOlustur(f)));
   }
 
+  // ===== Uzmanlık ikonu: falcı verisindeki serbest metin uzmanlık alanından
+  // (sabit bir kategori enum'u yok) basit anahtar kelime eşleşmesiyle bir
+  // ikon seçer; eşleşme yoksa sitenin her yerinde kullanılan imza yıldız
+  // işaretine düşer. Rakip platformların çoğu (Kasamba, Mysticsense, Sembol
+  // Fal) kategori ikonlarıyla taranabilirliği artırıyor; burada da aynı
+  // "how-icon" çizgi diliyle, palet değişmeden ekleniyor (Kas 2026). =====
+  function uzmanlikIkonu(metin) {
+    const m = (metin || "").toLocaleLowerCase("tr-TR");
+    if (m.indexOf("kahve") !== -1) {
+      return '<svg class="uzmanlik-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M16 9.5h1.5a2.25 2.25 0 0 1 0 4.5H16"/><path d="M8 4.5c0 .9-1 1-1 2s1 1.1 1 2M12 4.5c0 .9-1 1-1 2s1 1.1 1 2"/></svg>';
+    }
+    if (m.indexOf("tarot") !== -1) {
+      return '<svg class="uzmanlik-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="m12 8 2.2 4L12 16l-2.2-4Z"/></svg>';
+    }
+    if (/\bel\b/.test(m)) {
+      return '<svg class="uzmanlik-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11.3V5a1.3 1.3 0 0 1 2.6 0v5.3"/><path d="M11.6 10.5V4.2a1.3 1.3 0 0 1 2.6 0v6.6"/><path d="M14.2 10.8V5.6a1.3 1.3 0 0 1 2.6 0v8"/><path d="M16.8 10a1.3 1.3 0 0 1 2.6 0v4.7c0 3.3-2.5 6-5.9 6h-.7c-2.9 0-5.3-2.2-5.3-5v-2.3c0-.8.6-1.5 1.4-1.5.8 0 1.3.5 1.3 1.3"/></svg>';
+    }
+    return '<span class="uzmanlik-ikon uzmanlik-ikon-yildiz" aria-hidden="true">✦</span>';
+  }
+
   // ===== Uzmanlığa göre filtre: falcı verisindeki gerçek uzmanlık
   // değerlerinden türetilir, sabit bir kategori listesi varsayılmaz. =====
   function filtreOlustur(falcilar) {
@@ -604,7 +626,7 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
     const tumuBtn = document.createElement("button");
     tumuBtn.type = "button";
     tumuBtn.className = "falci-filter-btn active";
-    tumuBtn.textContent = "Tümü";
+    tumuBtn.innerHTML = '<span class="uzmanlik-ikon uzmanlik-ikon-yildiz" aria-hidden="true">✦</span><span>Tümü</span>';
     tumuBtn.dataset.value = "";
     falciFilter.appendChild(tumuBtn);
 
@@ -612,7 +634,8 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "falci-filter-btn";
-      btn.textContent = u;
+      btn.innerHTML = uzmanlikIkonu(u) + "<span></span>";
+      btn.querySelector("span:last-child").textContent = u;
       btn.dataset.value = u;
       falciFilter.appendChild(btn);
     });
