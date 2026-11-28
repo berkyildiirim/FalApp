@@ -23,6 +23,7 @@
   const falciVazgecBtn = document.getElementById("falciVazgecBtn");
   const falciTableBody = document.getElementById("falciTableBody");
   const uyeTableBody = document.getElementById("uyeTableBody");
+  const yorumTableBody = document.getElementById("yorumTableBody");
 
   function bolumGoster(bolum) {
     loginSection.hidden = bolum !== "login";
@@ -53,6 +54,7 @@
     bolumGoster("dashboard");
     falcilariYukle();
     uyeleriYukle();
+    yorumlariYukle();
   }
 
   loginForm.addEventListener("submit", async (e) => {
@@ -206,6 +208,57 @@
       tr.children[0].textContent = u.full_name || "-";
       tr.children[1].textContent = u.email || "-";
       uyeTableBody.appendChild(tr);
+    });
+  }
+
+  // ===== Yorumlar: listele, gerekirse admin yanıtı ekle/güncelle =====
+  async function yorumlariYukle() {
+    if (!yorumTableBody) return;
+    const { data, error } = await sb
+      .from("yorumlar")
+      .select("*, falcilar(ad)")
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error) {
+      yorumTableBody.innerHTML = '<tr><td colspan="6">Yüklenemedi: ' + error.message + '</td></tr>';
+      return;
+    }
+    if (!data || data.length === 0) {
+      yorumTableBody.innerHTML = '<tr><td colspan="6">Henüz yorum yok.</td></tr>';
+      return;
+    }
+    yorumTableBody.innerHTML = "";
+    data.forEach((y) => {
+      const tr = document.createElement("tr");
+      const falciAdi = y.falcilar && y.falcilar.ad ? y.falcilar.ad : "-";
+      tr.innerHTML = `
+        <td></td>
+        <td></td>
+        <td>${"★".repeat(y.puan || 0)}${"☆".repeat(5 - (y.puan || 0))}</td>
+        <td class="admin-yorum-metin"></td>
+        <td><textarea class="admin-reply-textarea" rows="2" placeholder="Yanıt yaz (opsiyonel)..."></textarea></td>
+        <td class="admin-row-actions">
+          <button class="admin-link-btn" data-aksiyon="yanitla">Kaydet</button>
+        </td>
+      `;
+      tr.children[0].textContent = y.yazar_adi || "Üye";
+      tr.children[1].textContent = falciAdi;
+      tr.querySelector(".admin-yorum-metin").textContent = y.yorum || "";
+      const yanitAlani = tr.querySelector(".admin-reply-textarea");
+      yanitAlani.value = y.admin_yanit || "";
+      const yanitlaBtn = tr.querySelector('[data-aksiyon="yanitla"]');
+      yanitlaBtn.addEventListener("click", async () => {
+        yanitlaBtn.disabled = true;
+        yanitlaBtn.textContent = "Kaydediliyor...";
+        const { error: yanitHata } = await sb
+          .from("yorumlar")
+          .update({ admin_yanit: yanitAlani.value.trim() || null })
+          .eq("id", y.id);
+        yanitlaBtn.disabled = false;
+        yanitlaBtn.textContent = yanitHata ? "Hata, tekrar dene" : "Kaydedildi ✓";
+        if (!yanitHata) setTimeout(() => { yanitlaBtn.textContent = "Kaydet"; }, 2000);
+      });
+      yorumTableBody.appendChild(tr);
     });
   }
 
