@@ -748,7 +748,6 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
   const reviewLoginBtn = document.getElementById("reviewLoginBtn");
   const reviewForm = document.getElementById("reviewForm");
   const reviewFalciId = document.getElementById("reviewFalciId");
-  const reviewPuan = document.getElementById("reviewPuan");
   const reviewYorum = document.getElementById("reviewYorum");
   const reviewMsg = document.getElementById("reviewMsg");
 
@@ -787,6 +786,14 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
 
   function yildizGoster(puan) {
     return "★".repeat(puan) + "☆".repeat(5 - puan);
+  }
+
+  // ===== Yorum formundaki tıklanabilir yıldız puanlama: seçili radio'nun
+  // değerini okur, hiçbiri işaretli değilse (olmamalı, varsayılan 5 yıldız
+  // işaretli gelir) güvenli taraf olarak 5 döner (Kas 2026). =====
+  function secilenYorumPuani() {
+    const secili = document.querySelector('input[name="reviewPuanYildiz"]:checked');
+    return secili ? Number(secili.value) : 5;
   }
 
   // ===== Yorum özeti: ortalama puan + 5-1 yıldız dağılımı, tüm yorumlardan
@@ -923,7 +930,7 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
       falci_id: reviewFalciId.value || null,
       user_id: mevcutOturum.user.id,
       yazar_adi: adSoyadKisalt(adSoyad),
-      puan: Number(reviewPuan.value),
+      puan: secilenYorumPuani(),
       yorum: reviewYorum.value.trim()
     });
     if (error) {

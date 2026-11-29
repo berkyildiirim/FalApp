@@ -503,15 +503,21 @@
               <option value="">Seç...</option>
             </select>
           </label>
-          <label>Puan
-            <select id="reviewPuan" required>
-              <option value="5">★★★★★ (5)</option>
-              <option value="4">★★★★☆ (4)</option>
-              <option value="3">★★★☆☆ (3)</option>
-              <option value="2">★★☆☆☆ (2)</option>
-              <option value="1">★☆☆☆☆ (1)</option>
-            </select>
-          </label>
+          <fieldset class="review-field">
+            <legend class="review-field-label">Puan</legend>
+            <div class="star-rating-input">
+              <input type="radio" name="reviewPuanYildiz" id="reviewPuanYildiz5" value="5" checked>
+              <label for="reviewPuanYildiz5"><span class="sr-only">5 yıldız</span>★</label>
+              <input type="radio" name="reviewPuanYildiz" id="reviewPuanYildiz4" value="4">
+              <label for="reviewPuanYildiz4"><span class="sr-only">4 yıldız</span>★</label>
+              <input type="radio" name="reviewPuanYildiz" id="reviewPuanYildiz3" value="3">
+              <label for="reviewPuanYildiz3"><span class="sr-only">3 yıldız</span>★</label>
+              <input type="radio" name="reviewPuanYildiz" id="reviewPuanYildiz2" value="2">
+              <label for="reviewPuanYildiz2"><span class="sr-only">2 yıldız</span>★</label>
+              <input type="radio" name="reviewPuanYildiz" id="reviewPuanYildiz1" value="1">
+              <label for="reviewPuanYildiz1"><span class="sr-only">1 yıldız</span>★</label>
+            </div>
+          </fieldset>
           <label>Yorumun
             <textarea id="reviewYorum" required minlength="5" rows="3" placeholder="Deneyimini anlat..."></textarea>
           </label>

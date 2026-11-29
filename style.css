@@ -1715,6 +1715,59 @@ section h2 {
   resize: vertical;
 }
 .review-form button { align-self: flex-start; }
+
+/* ===== Yorum formundaki tıklanabilir yıldız puanlama: sade bir <select>
+   yerine, sitenin her yerinde zaten kullanılan ★ dilini tıklanabilir hale
+   getiriyor — ek bir Supabase alanı gerekmiyor, sadece gönderilen "puan"
+   değerini seçen arayüz değişiyor (Kas 2026). ===== */
+.review-field, fieldset.review-field {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.review-form legend.review-field-label {
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: 0;
+}
+.star-rating-input {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.star-rating-input input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.star-rating-input label {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--border);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.star-rating-input label:hover { transform: scale(1.1); }
+.star-rating-input label:hover,
+.star-rating-input label:hover ~ label,
+.star-rating-input input:checked ~ label {
+  color: var(--brass-soft);
+}
+.star-rating-input input:focus-visible + label {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-rating-input label { transition: none; }
+  .star-rating-input label:hover { transform: none; }
+}
 .review-own-delete {
   margin-left: 10px;
   background: none;
