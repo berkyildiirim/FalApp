@@ -1544,8 +1544,26 @@ section h2 {
   background: rgba(201,138,62,0.08);
 }
 .compare thead th:nth-child(2) { color: var(--brass-soft); }
+/* ===== Karşılaştırma tablosunu tek tek okumadan, göz gezdirerek
+   taranabilir hâle getiren ✓/✕ işaretleri — rakip platformların çoğu
+   karşılaştırma tablolarında kullandığı tanıdık bir tarama deseni;
+   sitenin zaten güven rozetlerinde kullandığı "✓" diliyle tutarlı. Değer
+   ayrı bir <span> içinde tutuluyor ki dar ekrandaki data-label etiket
+   öneki (td[data-label]::before) ile aynı pseudo-element'i paylaşmasın (Kas 2026). ===== */
+.compare-val {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.compare-val::before {
+  flex-shrink: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
 .compare .yes { color: var(--green); font-weight: 600; }
+.compare .yes .compare-val::before { content: "✓"; color: var(--green); }
 .compare .no { color: var(--text-muted); }
+.compare .no .compare-val::before { content: "✕"; color: var(--text-muted); opacity: 0.6; }
 
 /* Dar ekranda tabloyu sıkıştırmak yerine okunaklı kartlara çevir */
 @media (max-width: 639px) {
