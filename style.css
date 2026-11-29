@@ -1343,6 +1343,7 @@ section h2 {
    deneyimi önceden gösteriyoruz (Kas 2026). Gerçek bir ekran görüntüsü
    değil, kurgusal bir örnektir; bu yüzden altyazıda açıkça belirtiliyor. ===== */
 .chat-mock {
+  position: relative;
   max-width: 420px;
   margin: 44px auto 0;
   background: var(--surface);
@@ -1350,6 +1351,16 @@ section h2 {
   border-radius: var(--radius);
   padding: 18px 18px 14px;
   box-shadow: 0 20px 48px -28px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+.chat-mock::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--brass), var(--mystic-soft), var(--nazar-blue));
 }
 .chat-mock-head {
   display: flex;
