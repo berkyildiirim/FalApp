@@ -531,6 +531,12 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
     return puan >= 4.8 && yorumSayisi >= 15;
   }
 
+  // ===== "Kimlik onaylı" rozetine açıklayıcı ipucu: piyasa taramasında
+  // (ör. AI falcı tepkisine dair haberler) öne çıkan ortak tavsiye, "okuma
+  // gerçekten kimden geliyor, bunu kontrol et" oldu. Rozet zaten vardı;
+  // üstüne gelince neyi doğruladığını netleştiren bir ipucu ekleyerek aynı
+  // "Çok tercih edilen" rozetindeki tooltip dilini burada da kullanıyoruz,
+  // yeni bir alan ya da sorgu gerekmiyor (Kas 2026). =====
   function falciSatiriOlustur(f) {
     const durumHtml = f.durum === "musait"
       ? '<span class="dot dot-live"></span> Müsait'
@@ -546,7 +552,7 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
       <div class="falci-info">
         <strong></strong>
         <span class="falci-uzmanlik-line"></span>
-        <span class="falci-verified">✓ Kimlik onaylı</span>
+        <span class="falci-verified" title="Başvuru sırasında kimliği doğrulanmış gerçek bir kişi — otomatik/yapay zekâ yanıt değil.">✓ Kimlik onaylı</span>
         ${topRozetHtml}
       </div>
       <div class="falci-rating">★ ${f.puan || "5.0"} <span>(${f.yorum_sayisi || 0} yorum)</span></div>
