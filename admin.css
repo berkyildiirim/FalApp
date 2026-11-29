@@ -23,11 +23,25 @@
 }
 
 .admin-panel {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 28px;
   max-width: 420px;
+}
+/* Admin paneli de sitenin geri kalanıyla aynı imza pirinç-mistik-nazar
+   gradyan şeridini taşısın — şimdiye kadar admin tarafı işlevsel ama
+   markadan kopuk, düz bir yüzeydi (Kas 2026). */
+.admin-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--brass), var(--mystic-soft), var(--nazar-blue));
 }
 .admin-panel h1 {
   font-size: 22px;
