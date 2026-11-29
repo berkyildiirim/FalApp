@@ -92,7 +92,13 @@ function burcYorumuGetir(burcIndeksi) {
   const sonuc = document.getElementById("zodiacResult");
   const sonucAd = document.getElementById("zodiacResultName");
   const sonucMetin = document.getElementById("zodiacResultText");
+  const sonucPaylas = document.getElementById("zodiacResultShare");
   const butonlar = Array.from(grid.querySelectorAll(".zodiac-btn"));
+
+  function paylasimLinkiOlustur(metin) {
+    const paylasimMetni = metin + "\n\nGünlük burç yorumunu FalMısın'da oku: https://berkyildiirim.github.io/FalApp/#burc";
+    return "https://wa.me/?text=" + encodeURIComponent(paylasimMetni);
+  }
 
   butonlar.forEach((btn) => {
     btn.setAttribute("aria-pressed", "false");
@@ -102,8 +108,10 @@ function burcYorumuGetir(burcIndeksi) {
       btn.setAttribute("aria-pressed", "true");
       const isim = btn.dataset.name;
       const indeks = Number(btn.dataset.sign);
+      const yorum = burcYorumuGetir(indeks);
       sonucAd.textContent = isim;
-      sonucMetin.textContent = burcYorumuGetir(indeks);
+      sonucMetin.textContent = yorum;
+      if (sonucPaylas) sonucPaylas.href = paylasimLinkiOlustur(isim + " burcu: " + yorum);
       sonuc.hidden = false;
     });
   });
@@ -117,6 +125,7 @@ function tarihAnahtari() {
 (function () {
   const yayilim = document.getElementById("cardSpread");
   const ipucu = document.getElementById("dailyHint");
+  const kartPaylas = document.getElementById("dailyResultShare");
   if (!yayilim) return;
 
   const kartlar = Array.from(yayilim.querySelectorAll(".card-flip"));
@@ -124,6 +133,14 @@ function tarihAnahtari() {
   function kartiDoldur(el, kart) {
     el.querySelector(".card-back strong").textContent = kart.baslik;
     el.querySelector(".card-back p").textContent = kart.metin;
+  }
+
+  function kartPaylasimLinkiniGuncelle(kart) {
+    if (!kartPaylas) return;
+    const paylasimMetni = kart.baslik + " — " + kart.metin +
+      "\n\nGünün kartını FalMısın'da seç: https://berkyildiirim.github.io/FalApp/#gunun-karti";
+    kartPaylas.href = "https://wa.me/?text=" + encodeURIComponent(paylasimMetni);
+    kartPaylas.hidden = false;
   }
 
   function kilitle() {
@@ -165,6 +182,7 @@ function tarihAnahtari() {
     secilenEl.classList.add("flipped");
     kilitle();
     ipucu.textContent = "Bugünlük bu kadar — yarın yeni bir kart seçebilirsin.";
+    kartPaylasimLinkiniGuncelle(gununKartlari[kartIndeks]);
     try {
       localStorage.setItem(
         "falapp_gunun_cekilisi",
@@ -186,6 +204,7 @@ function tarihAnahtari() {
         secilenEl.classList.add("flipped");
         kilitle();
         ipucu.textContent = "Bugünkü kartını zaten seçtin — yarın tekrar gel.";
+        kartPaylasimLinkiniGuncelle(gununKartlari[kayit.kart]);
       }
     }
   } catch (e) {

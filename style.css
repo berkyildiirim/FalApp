@@ -1131,6 +1131,26 @@ section h2 {
   margin: 0;
 }
 
+/* ===== Yorum/kart sonucu paylaşım bağlantısı: burç ve günün kartı
+   sonuçlarını tek tıkla WhatsApp'ta paylaşmaya yarar. Rakip astroloji/fal
+   platformlarının çoğu günlük yorumu "paylaşılabilir" kılıyor; burada da
+   aynı davranış, sitenin zaten WhatsApp üzerinden yürüyen diliyle, ekstra
+   bir sorgu ya da hesap gerekmeden eklendi (Kas 2026). ===== */
+.result-share-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--brass-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.result-share-link:hover { color: var(--text); transform: translateY(-1px); }
+.result-share-icon { width: 15px; height: 15px; flex-shrink: 0; }
+#dailyResultShare { justify-content: center; margin: 14px auto 0; }
+
 .falcilar { }
 .falcilar-head {
   display: flex;
