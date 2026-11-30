@@ -1,19 +1,22 @@
 /* ===== Tokens ===== */
 :root {
-  /* ===== "Kadife Fal Çadırı" paleti: eski kozmik mor-lacivert yerine,
-     fal/tarot kültüründe daha doğrudan karşılığı olan kadife kırmızısı +
-     eski pirinç + zümrüt-yeşim ikinci vurgu rengine geçiş (Kas 2026). ===== */
-  --bg: #1c1018;
-  --surface: #2a1620;
-  --surface-2: #35192a;
-  --border: #4a2735;
+  /* ===== "Ay Işığında Fal Gecesi" paleti: "Kadife Fal Çadırı"nın sıcak
+     kadife-kırmızısı zemini yerine, aynı pirinç (--brass) ve ay-yeşili
+     (--moon) imza renkleri korunarak daha serin, gece-mor/ametist bir
+     zemine geçiş. Fal çadırının sıcaklığı yerini ay ışığında açık bir
+     tarot masasının gizemine bırakıyor; nazar ve pirinç referansları
+     (çoğu yerde zaten değişken üzerinden) sabit kalıyor (Ara 2026). ===== */
+  --bg: #150f1e;
+  --surface: #211a2f;
+  --surface-2: #2b2240;
+  --border: #413455;
   --text: #f6ece7;
-  --text-muted: #b89aa0;
+  --text-muted: #ac9fc6;
   --brass: #c98a3e;
   --brass-soft: #e3b06b;
   --moon: #4fa699;
-  --mystic: #b24f68;
-  --mystic-soft: #df9aae;
+  --mystic: #9354c7;
+  --mystic-soft: #cfa6e8;
   --green: #5bc98e;
   --amber-warn: #d99a3e;
   --nazar-outer: #16305c;
@@ -85,7 +88,7 @@ body::after {
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(ellipse 900px 700px at 12% -8%, rgba(178, 79, 104, 0.16), transparent 62%),
+    radial-gradient(ellipse 900px 700px at 12% -8%, rgba(147, 84, 199, 0.16), transparent 62%),
     radial-gradient(ellipse 1000px 760px at 102% 4%, rgba(201, 138, 62, 0.10), transparent 58%),
     radial-gradient(ellipse 1200px 900px at 50% 108%, rgba(79, 166, 153, 0.12), transparent 62%);
 }
@@ -615,7 +618,7 @@ a { color: inherit; }
   right: 6%;
   width: 360px;
   height: 360px;
-  background: radial-gradient(circle, rgba(178,79,104,0.16) 0%, rgba(178,79,104,0) 72%);
+  background: radial-gradient(circle, rgba(147,84,199,0.16) 0%, rgba(147,84,199,0) 72%);
   pointer-events: none;
   z-index: 0;
   animation: aura-drift-center 17s ease-in-out infinite;
@@ -935,7 +938,7 @@ section h2 {
 }
 /* Fiyat: kadife-mistik panosu, altın fiyat kutusuyla kontrast kursun diye */
 .pricing::before {
-  background: radial-gradient(ellipse 820px 560px at 10% 70%, rgba(178,79,104,0.11), transparent 65%);
+  background: radial-gradient(ellipse 820px 560px at 10% 70%, rgba(147,84,199,0.11), transparent 65%);
 }
 /* SSS: üç imza rengin birlikte göründüğü kapanış panosu */
 .faq::before {
@@ -1094,7 +1097,7 @@ section h2 {
   max-width: 90vw;
   height: 260px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, rgba(178,79,104,0.19) 0%, rgba(201,138,62,0.07) 45%, transparent 72%);
+  background: radial-gradient(ellipse, rgba(147,84,199,0.19) 0%, rgba(201,138,62,0.07) 45%, transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
@@ -1157,8 +1160,8 @@ section h2 {
   overflow: hidden;
 }
 .card-front {
-  background: radial-gradient(circle at 50% 35%, #4a2238, var(--surface) 75%);
-  box-shadow: inset 0 0 0 1px rgba(178, 79, 104, 0.22);
+  background: radial-gradient(circle at 50% 35%, #3a2750, var(--surface) 75%);
+  box-shadow: inset 0 0 0 1px rgba(147, 84, 199, 0.22);
 }
 .card-front::after {
   content: "";
@@ -1222,7 +1225,7 @@ section h2 {
   transform: rotate(0deg) translateY(-18px);
   z-index: 30;
   margin-left: 10px;
-  filter: drop-shadow(0 10px 28px rgba(178, 79, 104, 0.35));
+  filter: drop-shadow(0 10px 28px rgba(147, 84, 199, 0.35));
 }
 @media (min-width: 640px) {
   .card-spread[data-locked="true"] .card-flip.flipped { width: 200px; height: 290px; }
@@ -1540,7 +1543,7 @@ section h2 {
   /* --mystic üstünde --text yalnızca ~4.3:1 kontrast veriyordu (WCAG AA
      metin eşiği 4.5:1); baloncuğa özel biraz daha koyu bir ton kullanıp
      okunurluğu güvenceye alıyoruz, marka rengi aynı kalıyor (Kas 2026). */
-  background: #9b465c;
+  background: #7c48a8;
   background: color-mix(in srgb, var(--mystic) 82%, var(--bg) 18%);
   border: 1px solid var(--mystic-soft);
   border-bottom-right-radius: 4px;
