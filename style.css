@@ -300,13 +300,64 @@ a { color: inherit; }
   flex: 1;
 }
 .main-nav a {
+  position: relative;
   text-decoration: none;
   color: var(--text-muted);
   font-size: 15px;
   font-weight: 500;
+  padding-bottom: 4px;
 }
 .main-nav a:hover { color: var(--text); }
+/* ===== Aktif bölüm göstergesi: sayfanın her yerinde kullanılan imza
+   pirinç-mistik-nazar gradyanını, üst menüdeki aktif bağlantının altına da
+   taşıyan ince bir çizgi — öncesinde aktif link yalnızca renk değiştiriyordu,
+   şeridin kendisiyle görsel bağı yoktu (Kas 2026). ===== */
 .main-nav a.active { color: var(--brass-soft); }
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--brass), var(--mystic-soft), var(--nazar-blue));
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: left center;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+.main-nav a.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a::after { transition: none; }
+}
+
+/* ===== Atla bağlantısı: klavye/ekran okuyucu kullanıcıları için, sabit
+   header ve mobil hızlı gezinmeyi atlayıp doğrudan ana içeriğe geçiş —
+   sayfada şimdiye kadar hiç yoktu (Kas 2026). ===== */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 14px;
+  z-index: 200;
+  background: var(--brass);
+  color: #211607;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 14px;
+  outline: 2px solid var(--moon);
+  outline-offset: 2px;
+}
 
 .header-inner .btn { margin-left: auto; }
 
