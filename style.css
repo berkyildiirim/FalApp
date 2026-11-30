@@ -1562,6 +1562,35 @@ section h2 {
   color: var(--text-muted);
 }
 
+/* ===== "Yazıyor..." göstergesi: örnek görüşme kesitinin sonuna, falcının
+   o an gerçekten yazıyor olduğu izlenimini veren üç nokta ekleniyor —
+   piyasa taramasındaki ortak tema "gerçekten insan mı yanıt veriyor"
+   kaygısına, kopya dışında görsel/hareketli bir kanıt daha katıyor.
+   Statik üç baloncuğun ritmini bozmadan, aynı chat-in dilinde (Kas 2026). ===== */
+.chat-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 16px;
+}
+.chat-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.4;
+  animation: chat-typing-bounce 1.3s ease-in-out infinite;
+}
+.chat-typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.chat-typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chat-typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-typing-dot { animation: none; opacity: 0.6; }
+}
+
 /* ===== Pricing ===== */
 .pricing { }
 .price-box {
