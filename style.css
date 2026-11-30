@@ -1100,6 +1100,17 @@ section h2 {
   font-size: 16px;
   color: var(--brass-soft);
 }
+/* ===== Kart yelpazesindeki 11 kartın hepsi aynı "✦" işaretini taşıyordu;
+   seçim öncesi görsel olarak birbirinden ayrışmıyorlardı. Falcılar
+   bölümünün ana iki uzmanlığına (tarot/mistik yıldız ve kahve falı
+   fincanı) atıfla kartları değiştirerek yelpazeye biraz çeşitlilik ve
+   ürün kategorileriyle bağ katıyoruz — mesaj içeriği hâlâ rastgele,
+   bu yalnızca ön yüz süslemesi (Kas 2026). ===== */
+.card-mark svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
 .card-back {
   background: var(--surface-2);
   transform: rotateY(180deg);
