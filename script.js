@@ -509,21 +509,36 @@ function falappSupabase() {
   }
 })();
 
-// ===== Hata durumunda "yeniden dene" düğmeli mesaj: Supabase CDN ya da
-// sorgu geçici olarak başarısız olduğunda kullanıcıyı sayfayı elle
-// yenilemeye zorlamak yerine, tek tıkla tekrar denemesini sağlar (Kas 2026). =====
-function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
+// ===== Boş / hata durumu kartı: hem "veri yok" hem "yüklenemedi" durumları
+// artık düz bir metin satırı yerine, sayfanın geri kalanındaki kart dilini
+// (iskelet satırları, falcı kartları, yorum kartları) paylaşan tek bir
+// bileşenle gösteriliyor. Önceden bu durumlar çıplak bir <p> + metin-link
+// düğmeydi; listelerin kart düzeni içinde stilsiz kalıyordu (Kas 2026).
+// dugmeMetin/dugmeIslevi verilmezse (boş liste durumu, hata değil) düğme
+// hiç çizilmez. =====
+function bosDurumKartiCiz(container, metin, dugmeMetin, dugmeIslevi) {
   container.innerHTML = "";
-  const p = document.createElement("p");
-  p.className = "falci-loading";
-  p.textContent = metin + " ";
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "btn-link";
-  btn.textContent = dugmeMetin;
-  btn.addEventListener("click", dugmeIslevi);
-  p.appendChild(btn);
-  container.appendChild(p);
+  const kart = document.createElement("div");
+  kart.className = "empty-state";
+  kart.innerHTML = `
+    <span class="empty-state-icon" aria-hidden="true">✦</span>
+    <p class="empty-state-text"></p>
+  `;
+  kart.querySelector(".empty-state-text").textContent = metin;
+  if (dugmeMetin && dugmeIslevi) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-ghost empty-state-btn";
+    btn.textContent = dugmeMetin;
+    btn.addEventListener("click", dugmeIslevi);
+    kart.appendChild(btn);
+  }
+  container.appendChild(kart);
+}
+
+// Geriye dönük isimle çağrılan yerler için (hata + yeniden dene düğmesi).
+function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
+  bosDurumKartiCiz(container, metin, dugmeMetin, dugmeIslevi);
 }
 
 // ===== Falcılar listesi (Supabase'ten) =====
@@ -610,7 +625,7 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
     falciList.setAttribute("aria-busy", "false");
     falciList.innerHTML = "";
     if (falcilar.length === 0) {
-      falciList.innerHTML = '<p class="falci-loading">Bu uzmanlıkta şu an müsait falcı yok.</p>';
+      bosDurumKartiCiz(falciList, "Bu uzmanlıkta şu an müsait falcı yok.");
       return;
     }
     falcilar.forEach((f) => falciList.appendChild(falciSatiriOlustur(f)));
@@ -898,7 +913,7 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
       return;
     }
     if (!data || data.length === 0) {
-      reviewList.innerHTML = '<p class="falci-loading">Henüz yorum yok, ilk yorumu sen yaz.</p>';
+      bosDurumKartiCiz(reviewList, "Henüz yorum yok, ilk yorumu sen yaz.");
       return;
     }
     reviewList.innerHTML = "";

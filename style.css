@@ -929,6 +929,31 @@ section h2 {
 .falci-loading { color: var(--text-muted); font-size: 15px; }
 .falci-loading .btn-link { font-size: inherit; }
 
+/* ===== Boş / hata durumu kartı: falcı listesi, yorum listesi gibi kart
+   ızgaralarının içinde çıplak bir metin satırı yerine, sayfanın geri
+   kalanıyla aynı kart diliyle gösterilen tek durum (Kas 2026). Izgara
+   içinde (ör. falci-list'in 2 sütunlu düzeni) her zaman tam genişlik
+   kaplasın diye grid-column: 1 / -1 kullanılıyor. =====*/
+.empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 34px 24px;
+}
+.empty-state-icon {
+  font-size: 20px;
+  color: var(--brass-soft);
+  opacity: 0.85;
+}
+.empty-state-text { margin: 0; color: var(--text-muted); font-size: 15px; max-width: 42ch; }
+.empty-state-btn { margin-top: 4px; }
+
 /* ===== Admin: Supabase kütüphanesi hiç yüklenemediğinde gösterilen
    hata paneli, marka diliyle tutarlı olsun diye düz metin yerine
    admin-panel bileşenini kullanır (Kas 2026). ===== */
