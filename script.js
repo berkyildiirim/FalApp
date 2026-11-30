@@ -113,6 +113,9 @@ function burcYorumuGetir(burcIndeksi) {
       sonucMetin.textContent = yorum;
       if (sonucPaylas) sonucPaylas.href = paylasimLinkiOlustur(isim + " burcu: " + yorum);
       sonuc.hidden = false;
+      // Seçilen burcun elementini sonuç kutusuna da taşı (bkz. style.css
+      // .zodiac-result[data-element]), üst şerit o elementin rengine döner.
+      sonuc.setAttribute("data-element", btn.dataset.element || "");
     });
   });
 })();

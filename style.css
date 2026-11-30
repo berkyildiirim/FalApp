@@ -1958,6 +1958,24 @@ section h2 {
   color: var(--brass-soft);
 }
 
+/* ===== Burç elementi vurgusu: astrolojideki klasik dört element (ateş/
+   toprak/hava/su) her burcun sembolüne kendi rengini veriyor — palete yeni
+   bir ton eklemeden, zaten var olan imza tonlardan (pirinç/zümrüt/ay/mistik)
+   dağıtarak. Seçiliyken o burcun element rengi çerçeveye de yansıyor, böylece
+   on iki buton birbirinin aynısı kalmıyor (Kas 2026). ===== */
+.zodiac-btn[data-element="toprak"] .zodiac-sym { color: var(--green); }
+.zodiac-btn[data-element="hava"] .zodiac-sym { color: var(--moon); }
+.zodiac-btn[data-element="su"] .zodiac-sym { color: var(--mystic-soft); }
+
+.zodiac-btn[data-element="ates"].active { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass), 0 6px 20px -8px var(--mystic); }
+.zodiac-btn[data-element="toprak"].active { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), 0 6px 20px -8px var(--green); }
+.zodiac-btn[data-element="hava"].active { border-color: var(--moon); box-shadow: 0 0 0 1px var(--moon), 0 6px 20px -8px var(--moon); }
+.zodiac-btn[data-element="su"].active { border-color: var(--mystic-soft); box-shadow: 0 0 0 1px var(--mystic-soft), 0 6px 20px -8px var(--mystic); }
+
+.zodiac-btn[data-element="toprak"]:hover { border-color: var(--green); }
+.zodiac-btn[data-element="hava"]:hover { border-color: var(--moon); }
+.zodiac-btn[data-element="su"]:hover { border-color: var(--mystic-soft); }
+
 .zodiac-result {
   position: relative;
   max-width: 560px;
@@ -1979,6 +1997,9 @@ section h2 {
   height: 2px;
   background: linear-gradient(to right, var(--brass), var(--mystic-soft), var(--nazar-blue));
 }
+.zodiac-result[data-element="toprak"]::before { background: linear-gradient(to right, var(--green), var(--brass-soft)); }
+.zodiac-result[data-element="hava"]::before { background: linear-gradient(to right, var(--moon), var(--brass-soft)); }
+.zodiac-result[data-element="su"]::before { background: linear-gradient(to right, var(--mystic-soft), var(--nazar-blue)); }
 .zodiac-result strong {
   display: block;
   font-family: var(--serif);
@@ -1986,6 +2007,9 @@ section h2 {
   color: var(--brass-soft);
   margin-bottom: 8px;
 }
+.zodiac-result[data-element="toprak"] strong { color: var(--green); }
+.zodiac-result[data-element="hava"] strong { color: var(--moon); }
+.zodiac-result[data-element="su"] strong { color: var(--mystic-soft); }
 .zodiac-result p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.55; }
 
 @keyframes belirme {
