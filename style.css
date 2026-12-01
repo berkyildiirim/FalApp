@@ -1185,10 +1185,13 @@ section h2 {
 }
 /* ===== Kart yelpazesindeki 11 kartın hepsi aynı "✦" işaretini taşıyordu;
    seçim öncesi görsel olarak birbirinden ayrışmıyorlardı. Falcılar
-   bölümünün ana iki uzmanlığına (tarot/mistik yıldız ve kahve falı
-   fincanı) atıfla kartları değiştirerek yelpazeye biraz çeşitlilik ve
-   ürün kategorileriyle bağ katıyoruz — mesaj içeriği hâlâ rastgele,
-   bu yalnızca ön yüz süslemesi (Kas 2026). ===== */
+   bölümünün üç ana uzmanlığına (tarot/mistik yıldız, kahve falı fincanı,
+   el falı eli) atıfla kartları değiştirerek yelpazeye biraz çeşitlilik ve
+   ürün kategorileriyle bağ katıyoruz — önceden sadece iki ikon (yıldız/
+   fincan) dönüyordu, el falı dışarıda kalmıştı; üçü de temsil edilsin diye
+   üç ikon aynı sırayla (yıldız → fincan → el) döngüye sokuldu. Mesaj
+   içeriği hâlâ rastgele, bu yalnızca ön yüz süslemesi (Kas 2026, Ara 2026
+   üç ikona genişletildi). ===== */
 .card-mark svg {
   width: 1em;
   height: 1em;
