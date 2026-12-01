@@ -700,13 +700,19 @@ function hataMesajiCiz(container, metin, dugmeMetin, dugmeIslevi) {
 
   async function falciListesiniYukle() {
     const { data, error } = await sb.from("falcilar").select("*").eq("aktif", true).order("sira", { ascending: true });
-    if (error || !data || data.length === 0) {
+    if (error) {
       falciList.setAttribute("aria-busy", "false");
       hataMesajiCiz(falciList, "Şu an falcı listesi yüklenemedi.", "Tekrar dene", () => {
         falciList.setAttribute("aria-busy", "true");
         falciList.innerHTML = '<p class="falci-loading">Yükleniyor...</p>';
         falciListesiniYukle();
       });
+      if (falciFilter) { falciFilter.hidden = true; falciFilter.innerHTML = ""; }
+      return;
+    }
+    if (!data || data.length === 0) {
+      falciList.setAttribute("aria-busy", "false");
+      bosDurumKartiCiz(falciList, "Şu an müsait falcı yok, birazdan tekrar bak.");
       if (falciFilter) { falciFilter.hidden = true; falciFilter.innerHTML = ""; }
       return;
     }
