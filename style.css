@@ -899,6 +899,10 @@ a { color: inherit; }
 
 /* ===== Section basics ===== */
 section { padding: 64px 0; }
+/* Yapışkan (sticky) üst menü 70px yüksekliğinde; menüden veya #section
+   bağlantısından gelen her atlama, bölüm başlığını menünün altına
+   gizlemesin diye kaydırma hedefine pay bırakıyoruz. */
+section[id] { scroll-margin-top: 86px; }
 section h2 {
   font-size: clamp(26px, 4vw, 34px);
 }
